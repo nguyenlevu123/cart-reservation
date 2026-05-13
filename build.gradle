@@ -1,0 +1,31 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+dependencies {
+    implementation 'org.hibernate.orm:hibernate-core:6.6.5.Final'
+    implementation 'com.h2database:h2:2.3.232'
+    implementation 'org.slf4j:slf4j-simple:2.0.17'
+    testImplementation platform('org.junit:junit-bom:5.13.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+}
+
+application {
+    mainClass = 'com.re.cartreserve.CartReservationApp'
+}
+
+tasks.test {
+    useJUnitPlatform()
+}
+
